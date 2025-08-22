@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Srajal-To_Do_List</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+     <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="dynamic-island-todo" id="dynamicIsland">
+        <div class="collapsed-content" id="collapsedContent">
+            <span class="title">To-do List</span>
+            <div class="counters" id="counters">
+                <span class="counter remaining" id="remainingCounter" style="display: none;">0</span>
+                <span class="counter completed" id="completedCounter" style="display: none;">0</span>
+            </div>
+        </div>
+        
+        <div class="expanded-content" id="expandedContent">
+            <div class="input-section">
+                <div class="input-container">
+                    <input type="text" class="todo-input" id="todoInput" placeholder="Add a new todo" aria-label="New todo input">
+                    <svg class="input-icon icon" viewBox="0 0 24 24">
+                        <path d="m18 2-4 4-4-4-4 4v16l4-4 4 4 4-4 4 4V6l-4-4z"/>
+                        <path d="M8 7h8"/>
+                        <path d="M8 11h8"/>
+                        <path d="M8 15h5"/>
+                    </svg>
+                </div>
+                <button class="add-btn" id="addBtn">
+                    <svg class="icon plus" viewBox="0 0 24 24">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 0 14"/>
+                    </svg>
+                </button>
+            </div>
+            <ul class="todo-list" id="todoList" role="list" aria-label="Todo list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

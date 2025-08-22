@@ -1,0 +1,272 @@
+ 
+        :root {
+            --di-background: #000000;
+            --di-text: #ffffff;
+            --di-accent: #0070f3;
+            --di-collapsed-width: 200px;
+            --di-collapsed-height: 40px;
+            --di-expanded-width: 300px;
+            --di-border-radius: 9999px;
+            --di-expanded-radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-image: url('image.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .dynamic-island-todo {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            width: var(--di-collapsed-width);
+            height: var(--di-collapsed-height);
+            background-color: var(--di-background);
+            color: var(--di-text);
+            border-radius: var(--di-border-radius);
+            border: 1px solid #374151;
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dynamic-island-todo.expanded {
+            cursor: default;
+            width: var(--di-expanded-width);
+            border-radius: var(--di-expanded-radius);
+            height: auto;
+        }
+
+        .collapsed-content {
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .collapsed-content.hidden {
+            display: none;
+        }
+
+        .title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .counters {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .counter {
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .counter.remaining {
+            background-color: #eab308;
+            color: #000;
+        }
+
+        .counter.completed {
+            background-color: #6b7280;
+            color: #fff;
+        }
+
+        .expanded-content {
+            padding: 16px;
+            padding-bottom: 8px;
+            opacity: 0;
+            display: none;
+        }
+
+        .expanded-content.visible {
+            display: block;
+        }
+
+        .input-section {
+            display: flex;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .todo-input {
+            width: 100%;
+            background-color: #111111;
+            border: 1px solid #222222;
+            color: #e5e7eb;
+            padding: 8px 8px 8px 40px;
+            border-radius: 8px;
+            height: 40px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .todo-input::placeholder {
+            color: #6b7280;
+        }
+
+        .todo-input:focus {
+            border-color: #333333;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+
+        .add-btn {
+            background-color: #111111;
+            border: 1px solid #222222;
+            color: #9ca3af;
+            padding: 8px 12px;
+            border-radius: 8px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-btn:hover {
+            background-color: #222222;
+            color: #e5e7eb;
+        }
+
+        .todo-list {
+            max-height: 240px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #333 #000;
+        }
+
+        .todo-list::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .todo-list::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .todo-list::-webkit-scrollbar-thumb {
+            background-color: #333;
+            border-radius: 3px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .todo-text {
+            flex-grow: 1;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            color: #eab308;
+        }
+
+        .todo-text.completed {
+            color: #6b7280;
+            text-decoration: line-through;
+            text-decoration-color: #6b7280;
+        }
+
+        .todo-actions {
+            display: flex;
+            align-items: center;
+            background-color: #111111;
+            border-radius: 6px;
+            border: 1px solid #222222;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            color: #e5e7eb;
+            background-color: #222222;
+        }
+
+        .separator {
+            width: 1px;
+            height: 20px;
+            background-color: #222222;
+        }
+
+        .icon {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon.plus {
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --di-collapsed-width: 200px;
+                --di-expanded-width: 90vw;
+                --di-collapsed-height: 36px;
+            }
+        }
+  
